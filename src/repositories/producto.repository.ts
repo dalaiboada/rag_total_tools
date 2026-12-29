@@ -1,12 +1,12 @@
 import { and, asc, eq, type SQL } from "drizzle-orm";
 import { db } from "@/db";
-import { productos } from "@/db/schemas";
-import type { ActProd, NuevoProd, Producto } from "@/db/schemas";
+import { categorias, productos, subcategorias } from "@/db/schemas";
+import type { ActProd, NuevoProd, Producto, ProductoPublico } from "@/db/schemas";
 
 async function listarProds(filtros?: {
   soloActivos?: boolean;
   subcategoriaId?: string;
-}): Promise<Producto[]> {
+}): Promise<ProductoPublico[]> {
   const condiciones: SQL[] = [];
 
   if (filtros?.soloActivos) {
@@ -17,7 +17,29 @@ async function listarProds(filtros?: {
     condiciones.push(eq(productos.subcategoriaId, filtros.subcategoriaId));
   }
 
-  const consulta = db.select().from(productos);
+  const consulta = db
+    .select({
+      sku: productos.sku,
+      nombre: productos.nombre,
+      descripcion: productos.descripcion,
+      precio: productos.precio,
+      activo: productos.activo,
+      anchoCm: productos.anchoCm,
+      largoCm: productos.largoCm,
+      altoCm: productos.altoCm,
+      pesoKg: productos.pesoKg,
+      imagenes: productos.imagenes,
+      caracteristicas: productos.caracteristicas,
+      especificaciones: productos.especificaciones,
+      incluye: productos.incluye,
+      manualUrl: productos.manualUrl,
+      categoria: categorias.nombre,
+      subcategoria: subcategorias.nombre,
+    })
+    .from(productos)
+    .innerJoin(subcategorias, eq(productos.subcategoriaId, subcategorias.id))
+    .innerJoin(categorias, eq(subcategorias.categoriaId, categorias.id));
+
   if (condiciones.length > 0) {
     return consulta.where(and(...condiciones)).orderBy(asc(productos.nombre));
   }

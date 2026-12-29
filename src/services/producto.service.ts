@@ -4,14 +4,14 @@ import { elimChunksProd, indexarManual } from "@/services/manual-chunk.service";
 import { ErrorApi } from "@/utils/error-api";
 import { extraerChunksPdf } from "@/utils/pdf";
 
-import type { ActProd, EspecProd, NuevoProd, Producto } from "@/db/schemas";
+import type { ActProd, EspecProd, NuevoProd, Producto, ProductoPublico } from "@/db/schemas";
 
 type ProdConAviso = Producto & { aviso?: string };
 
 async function obtenerProds(filtros?: {
   soloActivos?: boolean;
   subcategoriaId?: string;
-}): Promise<Producto[]> {
+}): Promise<ProductoPublico[]> {
   return prodRepo.listarProds(filtros);
 }
 

@@ -131,6 +131,15 @@ type Producto = z.infer<typeof selProdSchema>;
 type NuevoProd = z.infer<typeof crearProdSchema>;
 type ActProd = z.infer<typeof actProdSchema>;
 
+interface ProductoPublico
+  extends Omit<
+    Producto,
+    "id" | "subcategoriaId" | "embedding" | "searchVector" | "createdAt" | "updatedAt"
+  > {
+  categoria: string;
+  subcategoria: string;
+}
+
 // Exportaciones
 export {
   productos,
@@ -142,4 +151,4 @@ export {
   skuProdSchema,
 };
 
-export type { Producto, NuevoProd, ActProd, EspecProd };
+export type { Producto, NuevoProd, ActProd, EspecProd, ProductoPublico };

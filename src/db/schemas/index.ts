@@ -27,7 +27,13 @@ export {
   idProdSchema,
   skuProdSchema,
 } from "@/db/schemas/productos";
-export type { Producto, NuevoProd, ActProd, EspecProd } from "@/db/schemas/productos";
+export type {
+  Producto,
+  NuevoProd,
+  ActProd,
+  EspecProd,
+  ProductoPublico,
+} from "@/db/schemas/productos";
 
 export {
   manualesChunks,

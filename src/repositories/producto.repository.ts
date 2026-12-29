@@ -1,4 +1,4 @@
-import { and, asc, eq, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { categorias, productos, subcategorias } from "@/db/schemas";
 import type { ActProd, NuevoProd, Producto, ProductoPublico } from "@/db/schemas";
@@ -24,6 +24,13 @@ async function listarProds(filtros?: {
   }
 
   return consulta.orderBy(asc(productos.nombre));
+}
+
+async function listarMasVendidos(limite = 10): Promise<ProductoPublico[]> {
+  return consultarProdPub()
+    .where(eq(productos.activo, true))
+    .orderBy(desc(productos.vendidos), asc(productos.nombre))
+    .limit(limite);
 }
 
 async function buscarProdId(id: string): Promise<ProductoPublico | null> {
@@ -86,6 +93,7 @@ function consultarProdPub() {
       especificaciones: productos.especificaciones,
       incluye: productos.incluye,
       manualUrl: productos.manualUrl,
+      vendidos: productos.vendidos,
       categoria: categorias.nombre,
       subcategoria: subcategorias.nombre,
     })
@@ -96,6 +104,7 @@ function consultarProdPub() {
 
 export {
   listarProds,
+  listarMasVendidos,
   buscarProdId,
   buscarProdSku,
   crearProd,

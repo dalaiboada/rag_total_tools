@@ -15,6 +15,10 @@ async function obtenerProds(filtros?: {
   return prodRepo.listarProds(filtros);
 }
 
+async function obtenerMasVendidos(limite?: number): Promise<ProductoPublico[]> {
+  return prodRepo.listarMasVendidos(limite);
+}
+
 async function obtenerProdId(id: string): Promise<ProductoPublico> {
   const producto = await prodRepo.buscarProdId(id);
   if (!producto) {
@@ -166,6 +170,7 @@ async function procesarManual(
 
 export {
   obtenerProds,
+  obtenerMasVendidos,
   obtenerProdId,
   obtenerProdSku,
   crearProd,

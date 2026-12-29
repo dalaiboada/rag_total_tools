@@ -4,6 +4,7 @@ import {
   check,
   customType,
   index,
+  integer,
   jsonb,
   numeric,
   pgTable,
@@ -54,6 +55,7 @@ const productos = pgTable(
     manualUrl: text("manual_url"),
     embedding: vector("embedding", { dimensions: 1024 }),
     searchVector: tsvector("search_vector"),
+    vendidos: integer("vendidos").notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -66,6 +68,7 @@ const productos = pgTable(
     check("chk_productos_largo_cm", sql`${tabla.largoCm} > 0`),
     check("chk_productos_alto_cm", sql`${tabla.altoCm} > 0`),
     check("chk_productos_peso_kg", sql`${tabla.pesoKg} > 0`),
+    check("chk_productos_vendidos", sql`${tabla.vendidos} >= 0`),
   ],
 );
 
@@ -89,6 +92,7 @@ const crearProdSchema = createInsertSchema(productos, {
   altoCm: (schema) => schema.refine(validarDecimalPositivo(2), "El alto debe ser mayor a 0"),
   pesoKg: (schema) => schema.refine(validarDecimalPositivo(3), "El peso debe ser mayor a 0"),
   especificaciones: () => especProdSchema.optional(),
+  vendidos: (schema) => schema.int().min(0).optional(),
 }).omit({
   id: true,
   embedding: true,
@@ -106,6 +110,7 @@ const actProdSchema = createUpdateSchema(productos, {
   altoCm: (schema) => schema.refine(validarDecimalPositivo(2), "El alto debe ser mayor a 0"),
   pesoKg: (schema) => schema.refine(validarDecimalPositivo(3), "El peso debe ser mayor a 0"),
   especificaciones: () => especProdSchema.optional(),
+  vendidos: (schema) => schema.int().min(0),
 })
   .omit({
     id: true,

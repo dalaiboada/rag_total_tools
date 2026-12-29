@@ -148,14 +148,17 @@ El `slug` se genera automáticamente y `activa` está por defecto en `true`.
 
 ### Productos (`/productos`)
 
-| Método    | Ruta                    | Query / Params                                | Descripción                                                   |
-| :--------- | :---------------------- | :-------------------------------------------- | :------------------------------------------------------------- |
-| `GET`    | `/productos`          | `?activos=true`, `?subcategoriaId=<uuid>` | Lista productos filtrables por disponibilidad y subcategoría. |
-| `GET`    | `/productos/sku/:sku` | `sku`                                       | Obtiene un producto por su código SKU exacto.                 |
-| `GET`    | `/productos/:id`      | `id` (UUID)                                 | Obtiene un producto por su ID.                                 |
-| `POST`   | `/productos`          | —                                            | Crea un producto (`201`).                                    |
-| `PATCH`  | `/productos/:id`      | `id` (UUID)                                 | Actualiza parcialmente un producto.                            |
-| `DELETE` | `/productos/:id`      | `id` (UUID)                                 | Elimina un producto.                                           |
+| Método    | Ruta                        | Query / Params                                | Descripción                                                   |
+| :--------- | :-------------------------- | :-------------------------------------------- | :------------------------------------------------------------- |
+| `GET`    | `/productos`              | `?activos=true`, `?subcategoriaId=<uuid>` | Lista productos filtrables por disponibilidad y subcategoría. |
+| `GET`    | `/productos/sku/:sku`     | `sku`                                       | Obtiene un producto por su código SKU exacto.                 |
+| `GET`    | `/productos`              | `?activos=true`, `?subcategoriaId=<uuid>` | Lista productos filtrables por disponibilidad y subcategoría. |
+| `GET`    | `/productos/mas-vendidos` | `?limite=10` (opcional, máx. `50`)       | Lista los productos activos más vendidos.                     |
+| `GET`    | `/productos/sku/:sku`     | `sku`                                       | Obtiene un producto por su código SKU exacto.                 |
+| `GET`    | `/productos/:id`          | `id` (UUID)                                 | Obtiene un producto por su ID.                                 |
+| `POST`   | `/productos`              | —                                            | Crea un producto (`201`).                                    |
+| `PATCH`  | `/productos/:id`          | `id` (UUID)                                 | Actualiza parcialmente un producto.                            |
+| `DELETE` | `/productos/:id`          | `id` (UUID)                                 | Elimina un producto.                                           |
 
 **Body ejemplo (`POST /productos` — especificaciones planas):**
 

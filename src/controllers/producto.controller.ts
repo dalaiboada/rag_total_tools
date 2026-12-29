@@ -13,6 +13,7 @@ import {
   obtenerProdId,
   obtenerProdSku,
   obtenerProds,
+  obtenerMasVendidos,
 } from "@/services";
 
 async function listar(req: Request, res: Response): Promise<void> {
@@ -22,6 +23,17 @@ async function listar(req: Request, res: Response): Promise<void> {
     : undefined;
 
   const lista = await obtenerProds({ soloActivos, subcategoriaId });
+  res.json(lista);
+}
+
+async function masVendidos(req: Request, res: Response): Promise<void> {
+  const limiteRaw = req.query.limite ? Number(req.query.limite) : undefined;
+  const limite =
+    limiteRaw && Number.isInteger(limiteRaw) && limiteRaw > 0
+      ? Math.min(limiteRaw, 50)
+      : undefined;
+
+  const lista = await obtenerMasVendidos(limite);
   res.json(lista);
 }
 
@@ -56,4 +68,4 @@ async function eliminar(req: Request, res: Response): Promise<void> {
   res.json(eliminado);
 }
 
-export { listar, obtenerPorId, obtenerPorSku, crear, actualizar, eliminar };
+export { listar, masVendidos, obtenerPorId, obtenerPorSku, crear, actualizar, eliminar };

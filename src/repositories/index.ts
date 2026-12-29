@@ -16,6 +16,7 @@ export {
 } from "@/repositories/subcategoria.repository";
 export {
   listarProds,
+  listarMasVendidos,
   buscarProdId,
   buscarProdSku,
   crearProd,

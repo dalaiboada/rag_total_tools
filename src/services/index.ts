@@ -16,6 +16,7 @@ export {
 } from "@/services/subcategoria.service";
 export {
   obtenerProds,
+  obtenerMasVendidos,
   obtenerProdId,
   obtenerProdSku,
   crearProd,

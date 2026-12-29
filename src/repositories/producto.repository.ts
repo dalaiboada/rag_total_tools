@@ -17,28 +17,7 @@ async function listarProds(filtros?: {
     condiciones.push(eq(productos.subcategoriaId, filtros.subcategoriaId));
   }
 
-  const consulta = db
-    .select({
-      sku: productos.sku,
-      nombre: productos.nombre,
-      descripcion: productos.descripcion,
-      precio: productos.precio,
-      activo: productos.activo,
-      anchoCm: productos.anchoCm,
-      largoCm: productos.largoCm,
-      altoCm: productos.altoCm,
-      pesoKg: productos.pesoKg,
-      imagenes: productos.imagenes,
-      caracteristicas: productos.caracteristicas,
-      especificaciones: productos.especificaciones,
-      incluye: productos.incluye,
-      manualUrl: productos.manualUrl,
-      categoria: categorias.nombre,
-      subcategoria: subcategorias.nombre,
-    })
-    .from(productos)
-    .innerJoin(subcategorias, eq(productos.subcategoriaId, subcategorias.id))
-    .innerJoin(categorias, eq(subcategorias.categoriaId, categorias.id));
+  const consulta = consultarProdPub();
 
   if (condiciones.length > 0) {
     return consulta.where(and(...condiciones)).orderBy(asc(productos.nombre));
@@ -47,22 +26,14 @@ async function listarProds(filtros?: {
   return consulta.orderBy(asc(productos.nombre));
 }
 
-async function buscarProdId(id: string): Promise<Producto | null> {
-  const [producto] = await db
-    .select()
-    .from(productos)
-    .where(eq(productos.id, id))
-    .limit(1);
+async function buscarProdId(id: string): Promise<ProductoPublico | null> {
+  const [producto] = await consultarProdPub().where(eq(productos.id, id)).limit(1);
 
   return producto ?? null;
 }
 
-async function buscarProdSku(sku: string): Promise<Producto | null> {
-  const [producto] = await db
-    .select()
-    .from(productos)
-    .where(eq(productos.sku, sku))
-    .limit(1);
+async function buscarProdSku(sku: string): Promise<ProductoPublico | null> {
+  const [producto] = await consultarProdPub().where(eq(productos.sku, sku)).limit(1);
 
   return producto ?? null;
 }
@@ -94,6 +65,33 @@ async function elimProd(id: string): Promise<Producto | null> {
     .returning();
 
   return eliminado ?? null;
+}
+
+// --- Internos ---
+
+function consultarProdPub() {
+  return db
+    .select({
+      sku: productos.sku,
+      nombre: productos.nombre,
+      descripcion: productos.descripcion,
+      precio: productos.precio,
+      activo: productos.activo,
+      anchoCm: productos.anchoCm,
+      largoCm: productos.largoCm,
+      altoCm: productos.altoCm,
+      pesoKg: productos.pesoKg,
+      imagenes: productos.imagenes,
+      caracteristicas: productos.caracteristicas,
+      especificaciones: productos.especificaciones,
+      incluye: productos.incluye,
+      manualUrl: productos.manualUrl,
+      categoria: categorias.nombre,
+      subcategoria: subcategorias.nombre,
+    })
+    .from(productos)
+    .innerJoin(subcategorias, eq(productos.subcategoriaId, subcategorias.id))
+    .innerJoin(categorias, eq(subcategorias.categoriaId, categorias.id));
 }
 
 export {

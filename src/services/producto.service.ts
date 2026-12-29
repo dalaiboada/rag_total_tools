@@ -15,7 +15,7 @@ async function obtenerProds(filtros?: {
   return prodRepo.listarProds(filtros);
 }
 
-async function obtenerProdId(id: string): Promise<Producto> {
+async function obtenerProdId(id: string): Promise<ProductoPublico> {
   const producto = await prodRepo.buscarProdId(id);
   if (!producto) {
     throw new ErrorApi(404, "Producto no encontrado");
@@ -24,7 +24,7 @@ async function obtenerProdId(id: string): Promise<Producto> {
   return producto;
 }
 
-async function obtenerProdSku(sku: string): Promise<Producto> {
+async function obtenerProdSku(sku: string): Promise<ProductoPublico> {
   const producto = await prodRepo.buscarProdSku(sku);
   if (!producto) {
     throw new ErrorApi(404, "Producto no encontrado");

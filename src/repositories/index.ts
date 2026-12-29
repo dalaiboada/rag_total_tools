@@ -14,6 +14,8 @@ export {
   actSubcat,
   elimSubcat,
 } from "@/repositories/subcategoria.repository";
+export { contarTotales } from "@/repositories/estadistica.repository";
+export type { Estadisticas } from "@/repositories/estadistica.repository";
 export {
   listarProds,
   listarMasVendidos,

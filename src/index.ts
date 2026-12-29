@@ -8,6 +8,7 @@ import {
   categoriaRoutes,
   ciudadRoutes,
   clienteRoutes,
+  estadisticaRoutes,
   estadoRoutes,
   healthRoutes,
   inventarioRoutes,
@@ -42,6 +43,7 @@ app.use('/sedes', sedeRoutes);
 app.use('/inventarios', inventarioRoutes);
 app.use('/administradores', administradorRoutes);
 app.use('/clientes', clienteRoutes);
+app.use('/estadisticas', estadisticaRoutes);
 app.use(manejarErrores);
 
 const servidor = app.listen(config.puerto, () => {

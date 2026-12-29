@@ -90,6 +90,14 @@ Backend en TypeScript para un asistente virtual con arquitectura RAG e integraci
 
 ---
 
+### Estadísticas (`/estadisticas`)
+
+| Método | Ruta            | Descripción                                                                                |
+| :----- | :-------------- | :----------------------------------------------------------------------------------------- |
+| `GET`  | `/estadisticas` | Devuelve el conteo total de `productos`, `categorias`, `subcategorias`, `sedes` y `clientes`. |
+
+---
+
 ### Categorías (`/categorias`)
 
 | Método    | Ruta                       | Query / Params    | Descripción                                                                         |

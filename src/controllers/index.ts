@@ -8,4 +8,5 @@ export * as sede from "@/controllers/sede.controller";
 export * as inventario from "@/controllers/inventario.controller";
 export * as administrador from "@/controllers/administrador.controller";
 export * as cliente from "@/controllers/cliente.controller";
+export * as estadistica from "@/controllers/estadistica.controller";
 export { obtenerEstado } from "@/controllers/health.controller";

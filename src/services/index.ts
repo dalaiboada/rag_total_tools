@@ -14,6 +14,7 @@ export {
   actSubcat,
   elimSubcat,
 } from "@/services/subcategoria.service";
+export { obtenerResumen } from "@/services/estadistica.service";
 export {
   obtenerProds,
   obtenerMasVendidos,

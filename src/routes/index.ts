@@ -8,4 +8,5 @@ export { sedeRoutes } from "@/routes/sede.routes";
 export { inventarioRoutes } from "@/routes/inventario.routes";
 export { administradorRoutes } from "@/routes/administrador.routes";
 export { clienteRoutes } from "@/routes/cliente.routes";
+export { estadisticaRoutes } from "@/routes/estadistica.routes";
 export { healthRoutes } from "@/routes/health.routes";

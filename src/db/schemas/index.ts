@@ -133,3 +133,32 @@ export type {
   ActPerfilCli,
   ActCli,
 } from "@/db/schemas/clientes";
+
+export {
+  conversaciones,
+  selConvSchema,
+  crearConvSchema,
+  actConvSchema,
+  idConvSchema,
+} from "@/db/schemas/conversaciones";
+export type { Conversacion, NuevaConv, ActConv } from "@/db/schemas/conversaciones";
+
+export {
+  mensajesConv,
+  selMsgConvSchema,
+  crearMsgConvSchema,
+  idMsgConvSchema,
+} from "@/db/schemas/mensajes-conversacion";
+export type { MensajeConv, NuevoMsgConv } from "@/db/schemas/mensajes-conversacion";
+
+export {
+  configAgente,
+  selAgenteSchema,
+  crearAgenteSchema,
+  actAgenteSchema,
+} from "@/db/schemas/configuracion-agente";
+export type {
+  ConfigAgente,
+  NuevaConfigAgente,
+  ActConfigAgente,
+} from "@/db/schemas/configuracion-agente";

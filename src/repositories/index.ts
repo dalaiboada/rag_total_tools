@@ -86,3 +86,23 @@ export {
   elimCli,
 } from "@/repositories/cliente.repository";
 export type { FiltrosCli } from "@/repositories/cliente.repository";
+
+export {
+  listarConvs,
+  buscarConvId,
+  buscarConvActiva,
+  crearConv,
+  actConv,
+  elimConv,
+} from "@/repositories/conversacion.repository";
+export type { FiltrosConv } from "@/repositories/conversacion.repository";
+export {
+  listarMsgsConv,
+  listarUltimosMsgs,
+  crearMsgConv,
+} from "@/repositories/mensaje-conversacion.repository";
+export {
+  buscarConfigAgente,
+  crearConfigAgente,
+  actConfigAgente,
+} from "@/repositories/configuracion-agente.repository";

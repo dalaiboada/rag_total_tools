@@ -1,7 +1,12 @@
-import { and, asc, desc, eq, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
-import { categorias, productos, subcategorias } from "@/db/schemas";
+import { categorias, inventarios, productos, subcategorias } from "@/db/schemas";
 import type { ActProd, NuevoProd, Producto, ProductoPublico } from "@/db/schemas";
+
+type ProdBusq = ProductoPublico & {
+  stockTotal: number;
+  similitud: number;
+};
 
 async function listarProds(filtros?: {
   soloActivos?: boolean;
@@ -74,29 +79,68 @@ async function elimProd(id: string): Promise<Producto | null> {
   return eliminado ?? null;
 }
 
+/**
+ * Busca productos activos combinando similitud semántica (65 %) y búsqueda léxica en español (35 %),
+ * incluyendo el stock total disponible entre todas las sedes.
+ */
+async function buscarProdsRag(
+  consulta: string,
+  vector: number[],
+  limite = 12,
+): Promise<ProdBusq[]> {
+  const vectorTxt = `[${vector.join(",")}]`;
+  const similitud = sql<number>`(
+    0.65 * COALESCE(1 - (${productos.embedding} <=> ${vectorTxt}::vector), 0) +
+    0.35 * ts_rank(${productos.searchVector}, plainto_tsquery('spanish', ${consulta}))
+  )::double precision`;
+
+  const stockTotal = sql<number>`COALESCE((
+    SELECT SUM(${inventarios.cantidad})::int
+    FROM ${inventarios}
+    WHERE ${inventarios.productoId} = ${productos.id}
+  ), 0)`;
+
+  return db
+    .select({
+      ...camposProdPub(),
+      stockTotal,
+      similitud,
+    })
+    .from(productos)
+    .innerJoin(subcategorias, eq(productos.subcategoriaId, subcategorias.id))
+    .innerJoin(categorias, eq(subcategorias.categoriaId, categorias.id))
+    .where(eq(productos.activo, true))
+    .orderBy(desc(similitud))
+    .limit(limite);
+}
+
 // --- Internos ---
+
+function camposProdPub() {
+  return {
+    sku: productos.sku,
+    nombre: productos.nombre,
+    descripcion: productos.descripcion,
+    precio: productos.precio,
+    activo: productos.activo,
+    anchoCm: productos.anchoCm,
+    largoCm: productos.largoCm,
+    altoCm: productos.altoCm,
+    pesoKg: productos.pesoKg,
+    imagenes: productos.imagenes,
+    caracteristicas: productos.caracteristicas,
+    especificaciones: productos.especificaciones,
+    incluye: productos.incluye,
+    manualUrl: productos.manualUrl,
+    vendidos: productos.vendidos,
+    categoria: categorias.nombre,
+    subcategoria: subcategorias.nombre,
+  };
+}
 
 function consultarProdPub() {
   return db
-    .select({
-      sku: productos.sku,
-      nombre: productos.nombre,
-      descripcion: productos.descripcion,
-      precio: productos.precio,
-      activo: productos.activo,
-      anchoCm: productos.anchoCm,
-      largoCm: productos.largoCm,
-      altoCm: productos.altoCm,
-      pesoKg: productos.pesoKg,
-      imagenes: productos.imagenes,
-      caracteristicas: productos.caracteristicas,
-      especificaciones: productos.especificaciones,
-      incluye: productos.incluye,
-      manualUrl: productos.manualUrl,
-      vendidos: productos.vendidos,
-      categoria: categorias.nombre,
-      subcategoria: subcategorias.nombre,
-    })
+    .select(camposProdPub())
     .from(productos)
     .innerJoin(subcategorias, eq(productos.subcategoriaId, subcategorias.id))
     .innerJoin(categorias, eq(subcategorias.categoriaId, categorias.id));
@@ -107,7 +151,9 @@ export {
   listarMasVendidos,
   buscarProdId,
   buscarProdSku,
+  buscarProdsRag,
   crearProd,
   actProd,
   elimProd,
 };
+export type { ProdBusq };

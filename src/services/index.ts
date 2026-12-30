@@ -20,6 +20,7 @@ export {
   obtenerMasVendidos,
   obtenerProdId,
   obtenerProdSku,
+  buscarProdsRag,
   crearProd,
   actProd,
   elimProd,
@@ -95,3 +96,16 @@ export {
   obtenerEstadoCanal,
   registrarManejador,
 } from "@/services/mensajeria.service";
+
+export {
+  iniciarAsistente,
+  procesarMsg,
+  obtenerConfig,
+  guardarConfig,
+  obtenerConvs,
+  obtenerConvId,
+  obtenerMsgsConv,
+  cambiarEstadoConv,
+  estadoAsistente,
+  reiniciarCanal,
+} from "@/services/asistente.service";

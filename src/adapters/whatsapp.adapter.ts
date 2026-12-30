@@ -45,6 +45,8 @@ interface AdapterMensajeria {
   alRecibirMensaje(manejador: ManejadorMensaje): void;
   /** Retorna el estado actual de la conexión del canal. */
   obtenerEstado(): EstadoCanal;
+  /** Muestra u oculta el indicador de "escribiendo..." en el chat. */
+  indicarEscribiendo?(destinatario: string, activo?: boolean): Promise<void>;
 }
 
 /**
@@ -153,6 +155,26 @@ class WhatsAppWebAdapter implements AdapterMensajeria {
    */
   obtenerEstado(): EstadoCanal {
     return this.estado;
+  }
+
+  /**
+   * Muestra u oculta el estado de "escribiendo..." en el chat indicado.
+   */
+  async indicarEscribiendo(
+    destinatario: string,
+    activo = true,
+  ): Promise<void> {
+    if (this.estado !== "conectado") {
+      return;
+    }
+
+    const chat = await this.cliente.getChatById(normalizarChatId(destinatario));
+    if (activo) {
+      await chat.sendStateTyping();
+      return;
+    }
+
+    await chat.clearState();
   }
 
   private registrarEventos(): void {

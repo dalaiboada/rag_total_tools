@@ -81,6 +81,21 @@ function obtenerEstadoCanal(
   return adapter.obtenerEstado();
 }
 
+/**
+ * Muestra u oculta el indicador de "escribiendo..." en el chat destino.
+ */
+async function indicarEscribiendo(
+  destinatario: string,
+  activo = true,
+  adapter: AdapterMensajeria = obtenerAdapter(),
+): Promise<void> {
+  if (!destinatario.trim() || !adapter.indicarEscribiendo) {
+    return;
+  }
+
+  await adapter.indicarEscribiendo(destinatario, activo);
+}
+
 // --- Internos ---
 
 function obtenerAdapter(): AdapterMensajeria {
@@ -93,15 +108,10 @@ function obtenerAdapter(): AdapterMensajeria {
   return adapterDefecto;
 }
 
-// Opcional: responder mensajes entrantes
-registrarManejador(async (msg) => {
-  if (msg.esGrupo) return;
-  await enviarMensaje(msg.remitente, "¡Hola! Recibí tu mensaje.");
-});
-
 export {
   detenerMensajeria,
   enviarMensaje,
+  indicarEscribiendo,
   iniciarMensajeria,
   obtenerEstadoCanal,
   registrarManejador,

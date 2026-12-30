@@ -10,3 +10,5 @@ export { administradorRoutes } from "@/routes/administrador.routes";
 export { clienteRoutes } from "@/routes/cliente.routes";
 export { estadisticaRoutes } from "@/routes/estadistica.routes";
 export { healthRoutes } from "@/routes/health.routes";
+
+export { asistenteRoutes } from "@/routes/asistente.routes";

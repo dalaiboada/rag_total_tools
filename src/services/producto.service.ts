@@ -1,10 +1,11 @@
 import * as prodRepo from "@/repositories/producto.repository";
-import { vectorizarDoc } from "@/services/embeddings.service";
+import { vectorizarDoc, vectorizarQuery } from "@/services/embeddings.service";
 import { elimChunksProd, indexarManual } from "@/services/manual-chunk.service";
 import { ErrorApi } from "@/utils/error-api";
 import { extraerChunksPdf } from "@/utils/pdf";
 
 import type { ActProd, EspecProd, NuevoProd, Producto, ProductoPublico } from "@/db/schemas";
+import type { ProdBusq } from "@/repositories";
 
 type ProdConAviso = Producto & { aviso?: string };
 
@@ -35,6 +36,22 @@ async function obtenerProdSku(sku: string): Promise<ProductoPublico> {
   }
 
   return producto;
+}
+
+/**
+ * Busca productos activos por similitud semántica y léxica con stock total.
+ */
+async function buscarProdsRag(
+  consulta: string,
+  limite = 12,
+): Promise<ProdBusq[]> {
+  const limpio = consulta.trim();
+  if (!limpio) {
+    return [];
+  }
+
+  const vector = await vectorizarQuery(limpio);
+  return prodRepo.buscarProdsRag(limpio, vector, limite);
 }
 
 /**
@@ -173,6 +190,7 @@ export {
   obtenerMasVendidos,
   obtenerProdId,
   obtenerProdSku,
+  buscarProdsRag,
   crearProd,
   actProd,
   elimProd,

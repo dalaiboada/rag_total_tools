@@ -21,10 +21,12 @@ export {
   listarMasVendidos,
   buscarProdId,
   buscarProdSku,
+  buscarProdsRag,
   crearProd,
   actProd,
   elimProd,
 } from "@/repositories/producto.repository";
+export type { ProdBusq } from "@/repositories/producto.repository";
 export {
   listarChunks,
   buscarChunkId,

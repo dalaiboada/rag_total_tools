@@ -10,3 +10,5 @@ export * as administrador from "@/controllers/administrador.controller";
 export * as cliente from "@/controllers/cliente.controller";
 export * as estadistica from "@/controllers/estadistica.controller";
 export { obtenerEstado } from "@/controllers/health.controller";
+
+export * as asistente from "@/controllers/asistente.controller";

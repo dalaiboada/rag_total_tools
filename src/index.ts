@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import { config } from "@/config";
 import {
   administradorRoutes,
+  asistenteRoutes,
   categoriaRoutes,
   ciudadRoutes,
   clienteRoutes,
@@ -20,10 +21,7 @@ import {
 import { manejarErrores } from "@/middlewares/error.middleware";
 import {
   detenerMensajeria,
-  enviarMensaje,
-  iniciarMensajeria,
-  obtenerEstadoCanal,
-  verificarIa,
+  iniciarAsistente,
 } from "@/services";
 
 const opcionesCors: CorsOptions = {
@@ -64,12 +62,12 @@ app.use('/inventarios', inventarioRoutes);
 app.use('/administradores', administradorRoutes);
 app.use('/clientes', clienteRoutes);
 app.use('/estadisticas', estadisticaRoutes);
+app.use('/asistente', asistenteRoutes);
 app.use(manejarErrores);
 
 const servidor = app.listen(config.puerto, () => {
   console.log(`Servidor en http://localhost:${config.puerto} (${config.nodeEnv})`);
-  //void verificarIa();
-  //void iniciarCanalPrueba();
+  void iniciarAsistente();
 });
 
 let cerrando = false;
@@ -99,16 +97,3 @@ process.on("SIGINT", () => {
 process.on("SIGTERM", () => {
   void cerrarAplicacion("SIGTERM");
 });
-
-async function iniciarCanalPrueba(): Promise<void> {
-  console.log('iniciando mensajería')
-  await iniciarMensajeria();
-  if (obtenerEstadoCanal() === "conectado") {
-    console.log("Mensajería de WhatsApp iniciada y conectada.");
-    await enviarMensaje("584149095050", "Prueba desde Total Tools");
-    console.log("Mensaje de prueba enviado correctamente.");
-  }
-  else {
-    console.log('desconectado')
-  }
-}

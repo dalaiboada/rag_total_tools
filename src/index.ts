@@ -1,5 +1,5 @@
 import express from "express";
-import cors from "cors";
+import cors, { type CorsOptions } from "cors";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
 import { config } from "@/config";
@@ -26,8 +26,28 @@ import {
   verificarIa,
 } from "@/services";
 
+const opcionesCors: CorsOptions = {
+  credentials: true,
+  origin: (origen, callback) => {
+    if (!origen) {
+      callback(null, true);
+      return;
+    }
+
+    if (
+      config.cors.origenes.includes(origen) ||
+      (config.cors.origenes.length === 0 && config.nodeEnv !== "production")
+    ) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new Error("Origen no permitido por CORS"));
+  },
+};
+
 const app = express();
-app.use(cors());
+app.use(cors(opcionesCors));
 app.use(morgan(config.nodeEnv === "production" ? "combined" : "dev"));
 app.use(express.json());
 app.use(cookieParser());
